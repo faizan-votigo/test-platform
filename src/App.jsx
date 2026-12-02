@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import ReactDOM from 'react-dom/client';
 import {
   LayoutDashboard,
   Plus,
@@ -3591,8 +3592,7 @@ function DashboardView({
 // ============================================================================
 // 7. MAIN APP COMPONENT
 // ============================================================================
-
-export default function App() {
+function App() {
   const [campaigns, setCampaigns] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -3719,3 +3719,14 @@ export default function App() {
     </div>
   );
 }
+
+const rootEl = document.getElementById('root');
+if (rootEl) {
+  ReactDOM.createRoot(rootEl).render(
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>
+  );
+}
+
+export default App;
